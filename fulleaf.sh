@@ -192,7 +192,7 @@ if [[ -n "$storage" && -n "$storage_mode" ]]; then
     umount ${storage}p* 2>/dev/null || true
 
     echo "--> sgdisk - Partition table init and creating.."
-    sgdisk -o -n 1:0:+${EFI_SIZE_MB}M -t 1:EF00 -c "EFI-Fulleaf" -n 2:0:0 -t 2:8300 -c "Fulleaf" $storage
+    sgdisk -o -n 1:0:+${EFI_SIZE_MB}M -t 1:EF00 -c 1:"EFI-Fulleaf" -n 2:0:0 -t 2:8300 -c 2:"Fulleaf" $storage
 
     if [[ "$storage" == *nvme* ]]; then
       # NVMe 디스크 (/dev/nvme0n1p1)
