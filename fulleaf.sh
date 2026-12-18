@@ -332,7 +332,6 @@ mkdir /mnt/etc
 touch /mnt/etc/vconsole.conf
 
 pacman -Syy
-pacman -Sy --noconfirm archlinux-keyring
 echo "CPU Vendor: $cpu_vendor"
 pacstrap /mnt $(cat fulleaf-pacstrap) ${cpu_vendor:+"$cpu_vendor-ucode"}
 genfstab -U /mnt >> /mnt/etc/fstab
